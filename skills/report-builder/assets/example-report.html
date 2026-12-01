@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewable Share of Electricity in Seven Large Economies, 2010–2025</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  /* Light by default. For dark mode (only when asked), set <html data-theme="dark">. */
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #5f6368; --line: #dadce0;
+    --panel: #f8f9fa; --link: #0b57d0;
+    /* Okabe–Ito: colorblind-safe. Accent = main finding; context = everything else. */
+    --accent: #0072b2; --accent-2: #d55e00; --accent-3: #009e73; --context: #9aa0a6;
+    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #121416; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043;
+    --panel: #1b1e21; --link: #8ab4f8;
+    --accent: #56b4e9; --accent-2: #e69f00; --accent-3: #35c29a; --context: #6f757b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 18px/1.65 var(--serif); font-variant-numeric: tabular-nums; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  main { max-width: 720px; margin: 0 auto; padding: 56px 16px 96px; }
+  h1, h2, .key-number, .chart-title, figcaption, summary, table, .tab-list, .question {
+    font-family: var(--sans); }
+  h1 { font-size: 2rem; line-height: 1.2; font-weight: 700; margin: 0 0 24px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.35rem; line-height: 1.3; font-weight: 650; margin: 56px 0 8px;
+       padding-top: 20px; border-top: 1px solid var(--line); }
+  p { margin: 0 0 16px; }
+  .summary { font-size: 1.1rem; }
+  .key-numbers { display: flex; flex-wrap: wrap; gap: 40px; margin: 24px 0 8px; }
+  .key-number strong { display: block; font-size: 2.4rem; line-height: 1; font-weight: 700; color: var(--accent); }
+  .key-number span { color: var(--muted); font-size: 0.85rem; }
+  .jump-links { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+  .question { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .answer { margin: 8px 0 16px; }
+  figure { margin: 32px 0; }
+  .chart-title { font-weight: 600; font-size: 1rem; margin: 0 0 8px; }
+  .chart { position: relative; height: 320px; }
+  .chart.tall { height: 440px; }
+  figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
+  details { border: 1px solid var(--line); border-radius: 4px; margin: 16px 0; background: var(--panel); }
+  summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 0.95rem; }
+  details > div { padding: 0 14px 14px; overflow-x: auto; }
+  pre { font-size: 0.85rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+  th { font-weight: 600; border-bottom: 1.5px solid var(--fg); }
+  th, td { text-align: right; padding: 6px 10px; }
+  td { border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  .tabs { margin: 24px 0; }
+  .tab-list { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+  .tab-list button { background: none; border: none; border-bottom: 2px solid transparent;
+                     padding: 8px 14px; font: inherit; font-size: 0.95rem; color: var(--muted); cursor: pointer; }
+  .tab-list button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+  .tab-panel { padding-top: 16px; }
+  .tab-panel[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Renewable Share of Electricity in Seven Large Economies, 2010–2025</h1>
+
+<section class="summary">
+  <p>The United Kingdom and Germany raised the renewable share of their electricity far more than the other large economies compared here. The UK started with the lowest share of the group, and the two now lead it. Wind was the biggest source of the gain in both. Their total electricity generation also fell, which lifts the share on its own.</p>
+  <div class="key-numbers">
+    <div class="key-number"><strong>+45.1 pts</strong><span>UK gain in renewable share</span></div>
+    <div class="key-number"><strong>+42.2 pts</strong><span>Germany gain in renewable share</span></div>
+    <div class="key-number"><strong>+14.0 pts</strong><span>World gain, for comparison</span></div>
+  </div>
+  <p class="jump-links">See also: <a href="#setup">Experimental setup</a> · <a href="#limitations">Limitations and known gaps</a></p>
+</section>
+
+<figure>
+  <p class="chart-title">The UK and Germany each gained over 40 points of renewable share; no other country here gained 20</p>
+  <div class="chart"><canvas id="headline" aria-label="Change in renewable share of electricity by country, 2010 to 2025"></canvas></div>
+  <figcaption>Change in renewables' share of electricity generation from 2010 to 2025, in percentage points. Renewables = wind, solar, hydro, bioenergy and other renewables.</figcaption>
+</figure>
+<details>
+  <summary>Renewable share by country, 2010 and 2025</summary>
+  <div><table><thead><tr><th>Country</th><th>2010 (%)</th><th>2025 (%)</th><th>Change (points)</th></tr></thead><tbody><tr><td>United Kingdom</td><td>6.9</td><td>52.0</td><td>+45.1</td></tr><tr><td>Germany</td><td>16.9</td><td>59.1</td><td>+42.2</td></tr><tr><td>China</td><td>18.7</td><td>37.0</td><td>+18.4</td></tr><tr><td>United States</td><td>10.3</td><td>25.6</td><td>+15.3</td></tr><tr><td>World</td><td>19.7</td><td>33.8</td><td>+14.0</td></tr><tr><td>Japan</td><td>10.2</td><td>23.6</td><td>+13.3</td></tr><tr><td>France</td><td>13.6</td><td>26.1</td><td>+12.4</td></tr><tr><td>India</td><td>15.1</td><td>24.1</td><td>+9.0</td></tr></tbody></table></div>
+</details>
+
+<h2>Was it a steady climb or a one-year jump?</h2>
+<p class="answer">A steady climb: both shares rose in almost every year, and Germany has led the group every year since 2011.</p>
+<figure>
+  <p class="chart-title">Both leaders rose almost every year and have stayed well above the rest</p>
+  <div class="chart tall"><canvas id="trend" aria-label="Renewable share of electricity per year by country, 2010 to 2025"></canvas></div>
+  <figcaption>Renewables' share of electricity generation (%), 2010–2025. Blue: UK. Orange: Germany. Gray dashed: world. Gray solid: the other five countries. Lines are labeled at their 2025 value.</figcaption>
+</figure>
+<p>The UK started lowest of the group in 2010 and has been second, behind Germany, every year since 2017. Its share fell in only two years (2016 and 2021) and Germany's in one (2021). The gap is not an artifact of picking two particular years.</p>
+<details>
+  <summary>Renewable share by year, all countries (%)</summary>
+  <div><table><thead><tr><th>Year</th><th>UK</th><th>Germany</th><th>China</th><th>US</th><th>France</th><th>Japan</th><th>India</th><th>World</th></tr></thead><tbody><tr><td>2010</td><td>6.9</td><td>16.9</td><td>18.7</td><td>10.3</td><td>13.6</td><td>10.2</td><td>15.1</td><td>19.7</td></tr><tr><td>2011</td><td>9.6</td><td>20.6</td><td>16.8</td><td>12.5</td><td>11.6</td><td>10.3</td><td>16.7</td><td>20.0</td></tr><tr><td>2012</td><td>11.3</td><td>23.1</td><td>20.0</td><td>12.2</td><td>15.0</td><td>10.1</td><td>14.9</td><td>21.0</td></tr><tr><td>2013</td><td>14.9</td><td>24.1</td><td>20.1</td><td>12.8</td><td>17.2</td><td>11.1</td><td>16.0</td><td>21.7</td></tr><tr><td>2014</td><td>19.1</td><td>26.2</td><td>22.2</td><td>13.3</td><td>16.6</td><td>12.6</td><td>15.8</td><td>22.3</td></tr><tr><td>2015</td><td>24.6</td><td>29.4</td><td>24.0</td><td>13.6</td><td>16.0</td><td>15.0</td><td>14.6</td><td>23.0</td></tr><tr><td>2016</td><td>24.5</td><td>29.5</td><td>24.8</td><td>15.3</td><td>17.7</td><td>14.3</td><td>14.4</td><td>23.7</td></tr><tr><td>2017</td><td>29.2</td><td>33.5</td><td>25.2</td><td>17.5</td><td>16.5</td><td>15.2</td><td>15.5</td><td>24.5</td></tr><tr><td>2018</td><td>33.0</td><td>35.3</td><td>25.6</td><td>17.4</td><td>19.8</td><td>16.2</td><td>16.3</td><td>25.1</td></tr><tr><td>2019</td><td>36.6</td><td>40.2</td><td>26.9</td><td>18.3</td><td>20.0</td><td>16.8</td><td>17.6</td><td>26.1</td></tr><tr><td>2020</td><td>43.1</td><td>44.4</td><td>28.1</td><td>20.3</td><td>23.7</td><td>19.1</td><td>19.0</td><td>28.0</td></tr><tr><td>2021</td><td>39.8</td><td>40.2</td><td>28.7</td><td>20.7</td><td>22.2</td><td>20.1</td><td>18.8</td><td>28.1</td></tr><tr><td>2022</td><td>41.6</td><td>44.4</td><td>30.2</td><td>22.4</td><td>24.2</td><td>20.5</td><td>20.2</td><td>29.5</td></tr><tr><td>2023</td><td>46.4</td><td>54.7</td><td>30.6</td><td>22.7</td><td>26.9</td><td>22.1</td><td>19.3</td><td>30.3</td></tr><tr><td>2024</td><td>50.6</td><td>58.6</td><td>33.7</td><td>24.1</td><td>27.2</td><td>22.9</td><td>19.8</td><td>31.9</td></tr><tr><td>2025</td><td>52.0</td><td>59.1</td><td>37.0</td><td>25.6</td><td>26.1</td><td>23.6</td><td>24.1</td><td>33.8</td></tr></tbody></table></div>
+</details>
+
+<h2>Which sources drove the gains?</h2>
+<p class="answer">Wind, in both leaders: it added 26.7 points to the UK's share and 21.0 to Germany's, more than any other source.</p>
+<div class="tabs">
+  <div class="tab-list" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="tab-united-kingdom">UK</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-germany">Germany</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-china">China</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-united-states">US</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-france">France</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-japan">Japan</button>
+    <button role="tab" aria-selected="false" aria-controls="tab-india">India</button>
+  </div>
+  <div class="tab-panel" id="tab-united-kingdom" role="tabpanel">
+    <p class="answer">UK: +45.1 points in total, the most from wind (+26.7).</p>
+    <div class="chart"><canvas id="src-united-kingdom" aria-label="Share of generation by renewable source in United Kingdom, 2010 and 2025"></canvas></div>
+    <p>Bioenergy and other renewables added +10.9 points, more than solar (+6.6).</p>
+  </div>
+  <div class="tab-panel" id="tab-germany" role="tabpanel" hidden>
+    <p class="answer">Germany: +42.2 points in total, the most from wind (+21.0).</p>
+    <div class="chart"><canvas id="src-germany" aria-label="Share of generation by renewable source in Germany, 2010 and 2025"></canvas></div>
+    <p>Solar added +16.0 points, the largest solar gain of the seven countries.</p>
+  </div>
+  <div class="tab-panel" id="tab-china" role="tabpanel" hidden>
+    <p class="answer">China: +18.4 points in total, the most from solar (+11.1).</p>
+    <div class="chart"><canvas id="src-china" aria-label="Share of generation by renewable source in China, 2010 and 2025"></canvas></div>
+    <p>Wind added +9.6 points; hydro's share fell (−3.7), offsetting part of the gain.</p>
+  </div>
+  <div class="tab-panel" id="tab-united-states" role="tabpanel" hidden>
+    <p class="answer">US: +15.3 points in total, the most from solar (+8.6).</p>
+    <div class="chart"><canvas id="src-united-states" aria-label="Share of generation by renewable source in United States, 2010 and 2025"></canvas></div>
+    <p>Wind added nearly as much (+8.0 points); hydro and bioenergy shares edged down.</p>
+  </div>
+  <div class="tab-panel" id="tab-france" role="tabpanel" hidden>
+    <p class="answer">France: +12.4 points in total, the most from wind (+6.4).</p>
+    <div class="chart"><canvas id="src-france" aria-label="Share of generation by renewable source in France, 2010 and 2025"></canvas></div>
+    <p>Solar added +5.5 points; hydro's share barely changed (−0.5).</p>
+  </div>
+  <div class="tab-panel" id="tab-japan" role="tabpanel" hidden>
+    <p class="answer">Japan: +13.3 points in total, the most from solar (+9.5).</p>
+    <div class="chart"><canvas id="src-japan" aria-label="Share of generation by renewable source in Japan, 2010 and 2025"></canvas></div>
+    <p>Bioenergy and other renewables added +3.4 points; wind barely moved (+0.9).</p>
+  </div>
+  <div class="tab-panel" id="tab-india" role="tabpanel" hidden>
+    <p class="answer">India: +9.0 points in total, the most from solar (+9.4).</p>
+    <div class="chart"><canvas id="src-india" aria-label="Share of generation by renewable source in India, 2010 and 2025"></canvas></div>
+    <p>Hydro's share fell (−3.1), offsetting part of the solar gain.</p>
+  </div>
+</div>
+<p>In China, the US, Japan and India, solar added more than wind. Each tab compares the share of total generation from each renewable source in 2010 (gray) and 2025 (blue). "Bioenergy &amp; other" is everything renewable that isn't wind, solar or hydro.</p>
+<details>
+  <summary>Change in share by source, all countries (percentage points)</summary>
+  <div><table><thead><tr><th>Country</th><th>Wind (pts)</th><th>Solar (pts)</th><th>Hydro (pts)</th><th>Bioenergy &amp; other (pts)</th><th>All renewables (pts)</th></tr></thead><tbody><tr><td>United Kingdom</td><td>+26.7</td><td>+6.6</td><td>+1.0</td><td>+10.9</td><td>+45.1</td></tr><tr><td>Germany</td><td>+21.0</td><td>+16.0</td><td>+0.6</td><td>+4.7</td><td>+42.2</td></tr><tr><td>China</td><td>+9.6</td><td>+11.1</td><td>−3.7</td><td>+1.4</td><td>+18.4</td></tr><tr><td>United States</td><td>+8.0</td><td>+8.6</td><td>−0.8</td><td>−0.4</td><td>+15.3</td></tr><tr><td>France</td><td>+6.4</td><td>+5.5</td><td>−0.5</td><td>+1.0</td><td>+12.4</td></tr><tr><td>Japan</td><td>+0.9</td><td>+9.5</td><td>−0.5</td><td>+3.4</td><td>+13.3</td></tr><tr><td>India</td><td>+2.9</td><td>+9.4</td><td>−3.1</td><td>−0.3</td><td>+9.0</td></tr><tr><td>World</td><td>+6.9</td><td>+8.6</td><td>−2.2</td><td>+0.7</td><td>+14.0</td></tr></tbody></table></div>
+</details>
+
+<h2>Is the gap more renewable power, or less electricity overall?</h2>
+<p class="answer">Both. In the UK, renewable output grew 5.8× while total generation fell 23.5%; Germany shows the same pattern.</p>
+<figure>
+  <p class="chart-title">Renewable output grew everywhere; total generation shrank only in the UK, Germany and Japan</p>
+  <div class="chart"><canvas id="growth" aria-label="Renewable output and total generation in 2025 relative to 2010, by country"></canvas></div>
+  <figcaption>Value in 2025 divided by value in 2010 (×). Blue: renewable electricity output. Gray: total electricity generation. Below 1× means a decrease. Renewable output = renewable share × total generation.</figcaption>
+</figure>
+<p>A share rises when renewable output grows faster than total generation. China is the contrast: its renewable output grew 5.0×, close to the UK's, but its total generation also rose 151.6%, so its share gained only 18.4 points. This report does not examine why generation changed.</p>
+<details>
+  <summary>Generation and renewable output (TWh)</summary>
+  <div><table><thead><tr><th>Country</th><th>Generation 2010 (TWh)</th><th>Generation 2025 (TWh)</th><th>Change (%)</th><th>Renewable 2010 (TWh)</th><th>Renewable 2025 (TWh)</th><th>Growth (×)</th></tr></thead><tbody><tr><td>United Kingdom</td><td>382.1</td><td>292.3</td><td>−23.5</td><td>26.2</td><td>151.9</td><td>5.8</td></tr><tr><td>China</td><td>4207.2</td><td>10583.4</td><td>+151.6</td><td>786.4</td><td>3920.5</td><td>5.0</td></tr><tr><td>India</td><td>936.4</td><td>2081.6</td><td>+122.3</td><td>141.5</td><td>501.0</td><td>3.5</td></tr><tr><td>Germany</td><td>624.2</td><td>500.5</td><td>−19.8</td><td>105.4</td><td>295.7</td><td>2.8</td></tr><tr><td>United States</td><td>4113.9</td><td>4519.8</td><td>+9.9</td><td>424.5</td><td>1158.8</td><td>2.7</td></tr><tr><td>Japan</td><td>1156.0</td><td>1029.9</td><td>−10.9</td><td>118.2</td><td>242.7</td><td>2.1</td></tr><tr><td>France</td><td>562.4</td><td>570.0</td><td>+1.4</td><td>76.7</td><td>148.6</td><td>1.9</td></tr><tr><td>World</td><td>21263.8</td><td>31772.3</td><td>+49.4</td><td>4193.4</td><td>10726.3</td><td>2.6</td></tr></tbody></table></div>
+</details>
+
+<h2 id="setup">Experimental setup</h2>
+<ul>
+  <li><strong>Data:</strong> Our World in Data energy dataset (<a href="https://github.com/owid/energy-data">github.com/owid/energy-data</a>, file <code>owid-energy-data.csv</code>), which compiles Ember and Energy Institute statistics. Annual values, 2010–2025 (16 years); the headline comparison uses the two endpoint years.</li>
+  <li><strong>Sample:</strong> seven large economies (UK, Germany, China, US, France, Japan, India) plus the dataset's World aggregate. No values were missing for these countries and years.</li>
+  <li><strong>Measurement:</strong> shares are percent of domestic electricity generation, taken directly from the dataset. "Bioenergy &amp; other" = renewables − wind − solar − hydro. Renewable output (TWh) = renewable share × total generation. Changes are in percentage points. One value per country-year; no repeated measurements.</li>
+  <li><strong>Environment:</strong> Python 3 standard library (<code>csv</code>, <code>json</code>); charts with Chart.js 4.4.1.</li>
+</ul>
+<details>
+  <summary>Dataset columns used</summary>
+  <div><pre>country, year,
+renewables_share_elec, wind_share_elec, solar_share_elec, hydro_share_elec,
+electricity_generation (TWh)</pre></div>
+</details>
+
+<h2 id="limitations">Limitations and known gaps</h2>
+<ul>
+  <li>Shares are of domestic generation, not consumption; imports and exports are ignored. This matters most for the UK and Germany, whose total generation fell.</li>
+  <li>The latest year may be preliminary and can be revised.</li>
+  <li>Year-to-year values include weather (wind, rain, sun), not only new capacity, so the endpoint-to-endpoint changes carry some noise.</li>
+  <li>Seven hand-picked large economies, not a ranking of all countries; smaller countries may have grown faster.</li>
+  <li>Not examined: what renewables displaced (fossil fuels or nuclear), and why total generation fell or rose. The data shows shares, not causes.</li>
+  <li>Bioenergy counts as renewable here, though its climate benefit is debated; it is a sizeable part of the UK's gain.</li>
+</ul>
+</main>
+<script>
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  Chart.defaults.color = css('--muted');
+  Chart.defaults.borderColor = css('--line');
+  Chart.defaults.font.family = css('--sans');
+  Chart.defaults.maintainAspectRatio = false;
+
+  const accent = (label, data) => ({ label, data, borderColor: css('--accent'), backgroundColor: css('--accent'), borderWidth: 3 });
+  const context = (label, data, dash = []) => ({ label, data, borderColor: css('--context'), backgroundColor: css('--context'), borderWidth: 1.5, borderDash: dash });
+  // Direct labels: { plugins: { endLabels: true, legend: { display: false } } } on a line chart
+  // writes each series' label at its last point, nudging overlapping labels apart.
+  Chart.register({
+    id: 'endLabels',
+    afterDatasetsDraw(chart) {
+      if (chart.options.plugins.endLabels !== true) return;  // opt-in only; Chart.js fills unset options with {}
+      const { ctx, chartArea } = chart, gap = 14;
+      const labels = chart.data.datasets.map((ds, i) => {
+        const pts = chart.getDatasetMeta(i).data;
+        const last = pts[pts.length - 1];
+        return last && { text: ds.label, color: ds.borderColor, x: last.x + 6, y: last.y, y0: last.y };
+      }).filter(Boolean).sort((a, b) => a.y - b.y);
+      // Spread overlapping labels evenly around each cluster's centre, then keep them inside the chart.
+      for (let pass = 0; pass < labels.length; pass++) {
+        const clusters = [];
+        labels.forEach(l => {
+          const c = clusters[clusters.length - 1];
+          if (c && l.y - c[c.length - 1].y < gap) c.push(l); else clusters.push([l]);
+        });
+        if (clusters.every(c => c.length === 1)) break;
+        clusters.forEach(c => {
+          const centre = c.reduce((sum, l) => sum + l.y0, 0) / c.length;
+          c.forEach((l, k) => { l.y = centre + (k - (c.length - 1) / 2) * gap; });
+        });
+      }
+      if (labels.length) {
+        const shift = Math.max(0, chartArea.top - labels[0].y) - Math.max(0, labels[labels.length - 1].y - chartArea.bottom);
+        labels.forEach(l => { l.y += shift; });
+      }
+      ctx.save();
+      ctx.font = `600 12px ${css('--sans')}`;
+      ctx.textBaseline = 'middle';
+      labels.forEach(l => { ctx.fillStyle = l.color; ctx.fillText(l.text, Math.min(l.x, chartArea.right + 6), l.y); });
+      ctx.restore();
+    }
+  });
+  const endLabels = { layout: { padding: { right: 90 } }, plugins: { endLabels: true, legend: { display: false } } };
+
+  const axes = (x, y) => ({ scales: { x: { title: { display: true, text: x } },
+                                      y: { title: { display: true, text: y }, beginAtZero: true } } });
+
+  const DATA = {"headline": {"labels": ["UK", "Germany", "China", "US", "World", "Japan", "France", "India"], "values": [45.1, 42.2, 18.4, 15.3, 14.0, 13.3, 12.4, 9.0], "hi": [true, true, false, false, false, false, false, false]}, "trend": {"years": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "series": {"UK": [6.9, 9.6, 11.3, 14.9, 19.1, 24.6, 24.5, 29.2, 33.0, 36.6, 43.1, 39.8, 41.6, 46.4, 50.6, 52.0], "Germany": [16.9, 20.6, 23.1, 24.1, 26.2, 29.4, 29.5, 33.5, 35.3, 40.2, 44.4, 40.2, 44.4, 54.7, 58.6, 59.1], "China": [18.7, 16.8, 20.0, 20.1, 22.2, 24.0, 24.8, 25.2, 25.6, 26.9, 28.1, 28.7, 30.2, 30.6, 33.7, 37.0], "US": [10.3, 12.5, 12.2, 12.8, 13.3, 13.6, 15.3, 17.5, 17.4, 18.3, 20.3, 20.7, 22.4, 22.7, 24.1, 25.6], "France": [13.6, 11.6, 15.0, 17.2, 16.6, 16.0, 17.7, 16.5, 19.8, 20.0, 23.7, 22.2, 24.2, 26.9, 27.2, 26.1], "Japan": [10.2, 10.3, 10.1, 11.1, 12.6, 15.0, 14.3, 15.2, 16.2, 16.8, 19.1, 20.1, 20.5, 22.1, 22.9, 23.6], "India": [15.1, 16.7, 14.9, 16.0, 15.8, 14.6, 14.4, 15.5, 16.3, 17.6, 19.0, 18.8, 20.2, 19.3, 19.8, 24.1], "World": [19.7, 20.0, 21.0, 21.7, 22.3, 23.0, 23.7, 24.5, 25.1, 26.1, 28.0, 28.1, 29.5, 30.3, 31.9, 33.8]}}, "growth": {"labels": ["UK", "China", "India", "Germany", "US", "Japan", "France"], "renew": [5.8, 5.0, 3.5, 2.8, 2.7, 2.1, 1.9], "gen": [0.77, 2.52, 2.22, 0.8, 1.1, 0.89, 1.01]}, "sources": {"united-kingdom": {"labels": ["Wind", "Solar", "Hydro", "Bioenergy & other"], "y0": [2.7, 0.0, 0.9, 3.2], "y1": [29.4, 6.6, 1.9, 14.1]}, "germany": {"labels": ["Wind", "Solar", "Hydro", "Bioenergy & other"], "y0": [6.2, 1.9, 3.4, 5.4], "y1": [27.2, 17.9, 3.9, 10.1]}, "china": {"labels": ["Wind", "Solar", "Hydro", "Bioenergy & other"], "y0": [1.2, 0.0, 16.9, 0.6], "y1": [10.7, 11.1, 13.2, 2.0]}, "united-states": {"labels": ["Wind", "Solar", "Hydro", "Bioenergy & other"], "y0": [2.3, 0.0, 6.2, 1.8], "y1": [10.3, 8.6, 5.3, 1.4]}, "france": {"labels": ["Wind", "Solar", "Hydro", "Bioenergy & other"], "y0": [1.8, 0.1, 10.9, 0.9], "y1": [8.2, 5.6, 10.4, 1.9]}, "japan": {"labels": ["Wind", "Solar", "Hydro", "Bioenergy & other"], "y0": [0.3, 0.3, 7.7, 1.9], "y1": [1.2, 9.8, 7.2, 5.3]}, "india": {"labels": ["Wind", "Solar", "Hydro", "Bioenergy & other"], "y0": [2.1, 0.0, 11.6, 1.4], "y1": [5.0, 9.4, 8.6, 1.1]}}};
+  // The template registers endLabels globally and Chart.js resolves its options to {} (truthy),
+  // so bar charts must turn it off explicitly.
+  const noEndLabels = { endLabels: false };
+
+  const trendSeries = () => Object.entries(DATA.trend.series).map(([name, data]) => {
+    if (name === 'UK') return accent(name, data);
+    if (name === 'Germany') return { ...accent(name, data), borderColor: css('--accent-2'), backgroundColor: css('--accent-2') };
+    if (name === 'World') return { ...context(name, data, [6, 4]), borderWidth: 2 };
+    return context(name, data);
+  });
+
+  const sourceChart = key => () => ({ type: 'bar',
+    data: { labels: DATA.sources[key].labels, datasets: [
+      context('2010', DATA.sources[key].y0), accent('2025', DATA.sources[key].y1)] },
+    options: { ...axes('Renewable source', 'Share of generation (%)'), plugins: noEndLabels } });
+
+  // One entry per canvas id. Every canvas must have an entry.
+  const CHARTS = {
+    'headline': () => ({ type: 'bar',
+      data: { labels: DATA.headline.labels, datasets: [{ ...accent('Change in renewable share', DATA.headline.values),
+        backgroundColor: DATA.headline.hi.map(h => css(h ? '--accent' : '--context')),
+        borderColor: DATA.headline.hi.map(h => css(h ? '--accent' : '--context')) }] },
+      options: { ...axes('Country', 'Change, 2010→2025 (percentage points)'), plugins: { ...noEndLabels, legend: { display: false } } } }),
+    'trend': () => ({ type: 'line',
+      data: { labels: DATA.trend.years, datasets: trendSeries() },
+      options: { ...axes('Year', 'Renewable share of generation (%)'), ...endLabels,
+                 elements: { point: { radius: 0 } } } }),
+    'growth': () => ({ type: 'bar',
+      data: { labels: DATA.growth.labels, datasets: [
+        accent('Renewable output', DATA.growth.renew), context('Total generation', DATA.growth.gen)] },
+      options: { ...axes('Country', '2025 value ÷ 2010 value (×)'), plugins: noEndLabels } }),
+    'src-united-kingdom': sourceChart('united-kingdom'),
+    'src-germany': sourceChart('germany'),
+    'src-china': sourceChart('china'),
+    'src-united-states': sourceChart('united-states'),
+    'src-france': sourceChart('france'),
+    'src-japan': sourceChart('japan'),
+    'src-india': sourceChart('india'),
+  };
+
+  // Render a chart only when its canvas is visible, so charts in hidden tabs size correctly.
+  const rendered = new Set();
+  function renderVisible() {
+    for (const [id, build] of Object.entries(CHARTS)) {
+      const el = document.getElementById(id);
+      if (!el) { console.error(`CHARTS entry "${id}" has no canvas`); continue; }
+      if (rendered.has(id) || el.offsetParent === null) continue;
+      new Chart(el, build());
+      rendered.add(id);
+    }
+  }
+  document.querySelectorAll('canvas').forEach(c => {
+    if (!CHARTS[c.id]) console.error(`Canvas "${c.id}" has no CHARTS entry`);
+  });
+
+  document.querySelectorAll('.tabs').forEach(tabs => {
+    const buttons = tabs.querySelectorAll('[role="tab"]');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      buttons.forEach(b => {
+        b.setAttribute('aria-selected', b === btn);
+        document.getElementById(b.getAttribute('aria-controls')).hidden = b !== btn;
+      });
+      renderVisible();
+    }));
+  });
+
+  renderVisible();
+</script>
+</body>
+</html>
