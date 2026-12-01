@@ -32,6 +32,14 @@ How a project is planned, built, and closed out.
 |-------|---------|-------------|
 | [development-methodology](skills/development-methodology/) | 4.4.0 | Phase- and cycle-driven delivery with TDD. Covers PLAN.md planning, development cycles 010–100, PatchMode for scoped fixes, FlashMode and LightningMode for autonomous runs, and a mechanical phase-done check. |
 
+### Analysis and Reporting
+
+Turning measurements and data into reports people read.
+
+| Skill | Version | Description |
+|-------|---------|-------------|
+| [report-builder](skills/report-builder/) | 0.1.0 | Reports that explain an analysis or measurement. Plain title, spoiler-first summary with 1–3 key numbers, a headline chart, question-led sections, collapsed details, and tabs for per-setup results. HTML by default. |
+
 ### Operational
 
 Infrastructure, containers, and deployment tooling.

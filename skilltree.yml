@@ -47,6 +47,9 @@ dependencies:
   python-coding:
     source: local
     path: python-coding
+  report-builder:
+    source: local
+    path: report-builder
   rest-api:
     source: local
     path: rest-api
