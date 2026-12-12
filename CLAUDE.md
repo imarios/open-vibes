@@ -25,4 +25,4 @@ commands/
 
 ## Committing
 
-Do not commit a new or modified skill without first verifying its contents. Manually scan `SKILL.md` and every reference file for leaked product names, internal hostnames, credentials, project codenames, ticket IDs, or training-platform identifiers. The automated pre-commit checks (`scripts/check-readme-skills.sh`, `scripts/check-no-date-metadata.sh`, `scripts/check-skills-badge.sh`) are necessary but not sufficient — content scrubbing is a separate manual pass.
+Do not commit a new or modified skill without first verifying its contents. Manually scan `SKILL.md` and every reference file for leaked product names, internal hostnames, credentials, project codenames, ticket IDs, or training-platform identifiers. The automated pre-commit checks (`scripts/check-readme-skills.sh`, `scripts/check-no-date-metadata.sh`, `scripts/check-skills-badge.sh`) and the gitleaks secret scan (`.pre-commit-config.yaml`, run `pre-commit install` once per clone; also runs in CI) are necessary but not sufficient — content scrubbing is a separate manual pass.

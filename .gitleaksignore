@@ -1,0 +1,4 @@
+# Intentional fake secrets in teaching examples ("WRONG" patterns). Not real credentials.
+# Git-history fingerprint (commit:file:rule:line) and working-tree fingerprint (file:rule:line).
+5385a0bd975aba68192b6aa6bb94fad1f9e9d082:skills/terraform-security-review/references/secrets-and-drift.md:curl-auth-header:169
+skills/terraform-security-review/references/secrets-and-drift.md:curl-auth-header:169
