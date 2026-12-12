@@ -72,6 +72,9 @@ Slash commands. `development-methodology` uses the hypothesis commands to automa
 | [explain-visually](commands/explain-visually.md) | 1.0.0 | Redraw the last response as a simple diagram (flow, comparison, decision tree, before/after) to make the current state or decision easy to see. |
 | [explain-progress](commands/explain-progress.md) | 1.0.0 | Re-orient on a session: the goal, a progress bar, each step's status with evidence, what's been learned, and what's next. |
 | [explain-simply](commands/explain-simply.md) | 1.0.0 | Boil the last response down to the one point that must not be missed, in 2–3 plain, jargon-free sentences. |
+| [session-close-check](commands/session-close-check.md) | 1.0.0 | Check whether an agentic session can end safely: no unsaved work, running processes, child sessions in flight, or follow-ups left unfiled. |
+| [session-report](commands/session-report.md) | 1.0.0 | Summarize a child session's conclusions as a short, evidence-backed report and send it to the parent session. |
+| [session-delegate](commands/session-delegate.md) | 1.0.0 | Hand a task to a new nested session with a self-contained brief, and make the parent track it until the result is verified. |
 
 ## Installation
 

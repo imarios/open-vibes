@@ -77,4 +77,19 @@ dependencies:
     version: "*"
     path: explain-simply.md
     type: command
+  session-close-check:
+    source: commands
+    version: "*"
+    path: session-close-check.md
+    type: command
+  session-report:
+    source: commands
+    version: "*"
+    path: session-report.md
+    type: command
+  session-delegate:
+    source: commands
+    version: "*"
+    path: session-delegate.md
+    type: command
 dev-dependencies: {}
