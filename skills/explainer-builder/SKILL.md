@@ -1,7 +1,7 @@
 ---
 name: explainer-builder
 description: Builds an interactive visual explainer, one HTML page where the reader changes things and watches how a rule, process, pipeline or decision responds, instead of reading text. Use when asked for an explainer, a visual or interactive explanation, or a "how it works" page, or when an explanation has become too complex to follow.
-version: 0.1.0
+version: 0.1.1
 ---
 
 # Explainer Builder
@@ -79,8 +79,8 @@ comparing cases side by side teaches something the live diagram doesn't.
 
 - At most 25 words in any block, and about 400 on the page before anything is opened. Below 300 is better.
 - Everyday words. No code names, abbreviations or internal terms unless the reader uses them. Give an icon a label.
-- Headings say the point: "The job wins over the company", not "Precedence".
-- **A limit that changes how to read a number stays beside it,** in a few words: "Graded by another AI".
+- Headings say the point: "The place wins, then the size", not "Precedence".
+- **A limit that changes how to read a number stays beside it,** in a few words: "One city only".
 - Everything else goes in one closed "The fine print" at the end, at most 40 words an item: sources, dates, exceptions, where the rules live.
 - Cards with a heading and a paragraph are text, not pictures. If the page is a grid of them, go back to step 3.
 
