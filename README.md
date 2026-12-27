@@ -39,6 +39,7 @@ Turning measurements and data into reports people read.
 | Skill | Version | Description |
 |-------|---------|-------------|
 | [report-builder](skills/report-builder/) | 0.1.0 | Reports that explain an analysis or measurement. Plain title, spoiler-first summary with 1–3 key numbers, a headline chart, question-led sections, collapsed details, and tabs for per-setup results. HTML by default. |
+| [explainer-builder](skills/explainer-builder/) | 0.1.0 | Interactive visual explainers: one page where the reader changes things and watches how a rule, process, or decision responds. Includes a starter page and a checker for broken layouts and walls of text. |
 
 ### Operational
 

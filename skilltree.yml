@@ -18,6 +18,9 @@ dependencies:
   docker-dev:
     source: local
     path: docker-dev
+  explainer-builder:
+    source: local
+    path: explainer-builder
   fastapi-coding:
     source: local
     path: fastapi-coding
